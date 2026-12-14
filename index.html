@@ -3,25 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Credit Section</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B1220;
+            color: #E2E8F0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* ===== CREDIT SECTION ===== */
+        .credit-section {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(234, 179, 8, 0.15);
+            text-align: center;
+        }
+
+        .credit-label {
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: #6B7280;
+            margin-bottom: 12px;
+        }
+
+        .credit-link {
+            display: inline-block;
+            text-decoration: none;
+            position: relative;
+            padding: 6px 4px;
+        }
+
+        .credit-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+            transition: color 0.5s ease, text-shadow 0.5s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Gold underline animation */
+        .credit-name::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #EAB308, #F59E0B);
+            border-radius: 2px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .credit-link:hover .credit-name {
+            color: #EAB308;
+            text-shadow: 0 0 20px rgba(234, 179, 8, 0.35);
+        }
+
+        .credit-link:hover .credit-name::after {
+            width: 100%;
+        }
+
+        .credit-link:active .credit-name {
+            transform: scale(0.98);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .credit-name {
+                font-size: 20px;
+            }
+            .credit-label {
+                font-size: 9px;
+                letter-spacing: 0.35em;
+            }
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            .credit-name,
+            .credit-name::after {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 <body>
-    
 
-    
-     <div class="mt-10 pt-8 border-t border-yellow-500/10 text-center">
-      <p class="text-[10px] uppercase tracking-[0.4em] text-gray-600 mb-3">Designed &amp; Developed by</p>
+    <div class="credit-section">
+        <p class="credit-label">Designed &amp; Developed by</p>
 
-      <a href="https://amitwebdev.netlify.app/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="group inline-block">
-        <span class="font-serif text-2xl sm:text-3xl font-bold text-white group-hover:text-gold transition-colors duration-500">
-          Amit Yadav Talen
-        </span>
-      </a>
-
-      
+        <a href="https://amitwebdev.netlify.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="credit-link">
+            <span class="credit-name">Amit Yadav Talen</span>
+        </a>
     </div>
+
 </body>
 </html>
