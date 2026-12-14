@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Force Defence Academy, Indore | NDA, CDS, AFCAT & SSB Coaching</title>
+  <meta name="description" content="Force Defence Academy (FDA), Navlakha, Indore — Premier coaching for NDA, CDS, AFCAT, IAF Group X & Y, and 5-Day SSB Interview Camps under retired Armed Forces officers." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Dark mode init before paint -->
+  <script>
+    (function () {
+      const t = localStorage.getItem('fda-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            navy: { DEFAULT: '#0F2342', light: '#1B365D', dark: '#09162B' },
+            crimson: { DEFAULT: '#DC2626', dark: '#B91C1C' },
+            accent: '#D97706',
+            saffron: { DEFAULT: '#F97316', light: '#FB923C', dark: '#EA580C', pale: '#FFF7ED' },
+            royal: { DEFAULT: '#7C3AED', light: '#8B5CF6', dark: '#6D28D9', pale: '#F5F3FF' },
+            emerald2: { DEFAULT: '#059669', light: '#10B981', dark: '#047857', pale: '#ECFDF5' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-padding-top: 100px; }
+    body {
+      background-color: #FFFFFF;
+      color: #1E293B;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .dark body { background-color: #0B1220; color: #E2E8F0; }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.fade-up    { transform: translateY(34px); }
+    .reveal.fade-left  { transform: translateX(-38px); }
+    .reveal.fade-right { transform: translateX(38px); }
+    .reveal.scale-in   { transform: scale(0.92); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ===== CARDS ===== */
+    .clean-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease;
+    }
+    .dark .clean-card { background: #111E33; border-color: #1E2E48; }
+    @media (hover: hover) {
+      .clean-card:hover {
+        border-color: #CBD5E1;
+        box-shadow: 0 16px 34px -14px rgba(15, 35, 66, 0.22);
+        transform: translateY(-5px);
+      }
+      .dark .clean-card:hover { border-color: #334E73; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.6); }
+    }
+    .clean-card:active { transform: translateY(-2px) scale(0.995); }
+
+    /* ===== IMAGE ZOOM ===== */
+    .img-zoom img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) { .img-zoom:hover img { transform: scale(1.06); } }
+
+    /* ===== BUTTONS ===== */
+    .btn-anim { transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+    @media (hover: hover) { .btn-anim:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(15, 35, 66, 0.45); } }
+    .btn-anim:active { transform: translateY(0) scale(0.97); }
+
+    /* ===== MOBILE MENU ===== */
+    .mobile-menu-anim {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+      padding-top: 0; padding-bottom: 0;
+    }
+    .mobile-menu-anim.open { max-height: 520px; opacity: 1; padding-top: 1rem; padding-bottom: 1rem; }
+
+    /* ===== WHATSAPP PULSE ===== */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.4s infinite; }
+
+    /* ===== INSTAGRAM GRADIENT ===== */
+    .ig-gradient {
+      background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+    }
+    .ig-ring {
+      padding: 3px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-radius: 9999px;
+    }
+
+    /* ===== FLOATING ===== */
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .floaty { animation: floaty 5s ease-in-out infinite; }
+
+    /* ===== STAT CARD ===== */
+    .stat-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
+    @media (hover: hover) { .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px -14px rgba(15,35,66,0.25); border-color: #CBD5E1; } }
+
+    /* ===== TOAST ===== */
+    #toast { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    .dark ::-webkit-scrollbar-track { background: #0B1220; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    header, footer, section, .bg-white, .bg-slate-50 {
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(ellipse at top right, rgba(249, 115, 22, 0.12), transparent 55%),
+        radial-gradient(ellipse at bottom left, rgba(124, 58, 237, 0.08), transparent 55%);
+    }
+    .dark .hero-glow {
+      background:
+        radial-gradient(ellipse at top right, rgba(249, 115, 22, 0.18), transparent 55%),
+        radial-gradient(ellipse at bottom left, rgba(124, 58, 237, 0.15), transparent 55%);
+    }
+
+    .toggle-btn {
+      transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    .toggle-btn:active { transform: scale(0.93); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .floaty, .wa-pulse, .btn-anim, .clean-card, .img-zoom img { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-navy selection:text-white dark:selection:bg-saffron dark:selection:text-navy-dark">
+
+  <!-- ========== 1. TOP BAR ========== -->
+  <div class="bg-navy dark:bg-slate-950 text-slate-200 text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-saffron shrink-0"></i>
+          <span data-en="159 Sajan Nagar, Navlakha (Above SBI), Indore" data-hi="159 साजन नगर, नवलखा (SBI के ऊपर), इंदौर">159 Sajan Nagar, Navlakha (Above SBI), Indore</span>
+        </span>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-saffron shrink-0"></i>
+          <span data-en="Mon – Sat: 08:00 AM – 08:00 PM" data-hi="सोम – शनि: सुबह 08:00 – रात 08:00">Mon – Sat: 08:00 AM – 08:00 PM</span>
+        </span>
+      </div>
+      <a href="tel:+919826049151" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-saffron transition shrink-0">
+        <i data-lucide="phone" class="w-3.5 h-3.5 text-saffron"></i>
+        <span>+91-9826049151</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========== 2. HEADER ========== -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-16 sm:h-[72px] gap-2">
+
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-navy to-royal text-white flex items-center justify-center font-heading font-extrabold text-base sm:text-lg tracking-tight shadow-sm">
+            FDA
+          </div>
+          <div class="min-w-0">
+            <span class="block font-heading text-sm sm:text-lg lg:text-xl font-extrabold text-navy dark:text-white leading-tight tracking-tight truncate">
+              Force Defence Academy
+            </span>
+            <span class="block text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+              Indore • Est. 2015
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#about" data-en="About Us" data-hi="हमारे बारे में" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">About Us</a>
+          <a href="#courses" data-en="Courses & Fees" data-hi="कोर्स और फीस" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">Courses & Fees</a>
+          <a href="#campus" data-en="Campus & GTO" data-hi="कैंपस और GTO" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">Campus & GTO</a>
+          <a href="#leaders" data-en="Mentors" data-hi="मेंटर्स" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">Mentors</a>
+          <a href="#selections" data-en="Selections" data-hi="चयन" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">Selections</a>
+          <a href="#contact" data-en="Contact" data-hi="संपर्क" class="hover:text-navy dark:hover:text-saffron transition relative after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-crimson after:transition-all hover:after:w-full">Contact</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+            class="toggle-btn p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 hover:bg-slate-50 dark:hover:bg-slate-800">
+            <i data-lucide="moon" class="w-[18px] h-[18px] theme-icon-dark"></i>
+            <i data-lucide="sun" class="w-[18px] h-[18px] theme-icon-light hidden"></i>
+          </button>
+
+          <!-- Language Toggle -->
+          <button id="lang-toggle" aria-label="Toggle language" title="Change language"
+            class="toggle-btn px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold min-w-[44px]">
+            <span id="lang-label">हिंदी</span>
+          </button>
+
+          <!-- Enquire CTA -->
+          <a href="#contact"
+            class="hidden sm:inline-flex btn-anim items-center gap-2 bg-gradient-to-r from-crimson to-saffron hover:from-crimson-dark hover:to-saffron-dark text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg transition shadow-sm">
+            <span data-en="Enquire Now" data-hi="अभी पूछताछ करें">Enquire Now</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          </a>
+
+          <!-- Mobile Menu -->
+          <button id="mobile-menu-btn" aria-label="Open Menu" aria-expanded="false"
+            class="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition">
+            <i data-lucide="menu" id="icon-open" class="w-5 h-5"></i>
+            <i data-lucide="x" id="icon-close" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu-anim lg:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-4">
+      <div class="space-y-1">
+        <a href="#about" data-en="About Us" data-hi="हमारे बारे में" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">About Us</a>
+        <a href="#courses" data-en="Courses & Fees" data-hi="कोर्स और फीस" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Courses & Fees</a>
+        <a href="#campus" data-en="Campus & GTO Ground" data-hi="कैंपस और GTO ग्राउंड" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Campus & GTO Ground</a>
+        <a href="#leaders" data-en="Mentors & Faculty" data-hi="मेंटर्स और फैकल्टी" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Mentors & Faculty</a>
+        <a href="#selections" data-en="Selections" data-hi="चयन" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Selections</a>
+        <a href="#contact" data-en="Contact" data-hi="संपर्क" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Contact</a>
+        <div class="pt-2 pb-1">
+          <a href="#contact" data-en="Book Free Counselling" data-hi="मुफ्त परामर्श बुक करें" class="mobile-nav-link block w-full text-center bg-gradient-to-r from-crimson to-saffron text-white text-sm font-semibold py-2.5 rounded-lg active:scale-[0.98] transition">Book Free Counselling</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 3. HERO ========== -->
+  <section id="home" class="hero-glow bg-slate-50 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 py-10 sm:py-14 lg:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5 reveal fade-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-saffron/30 dark:border-saffron/40 text-[11px] sm:text-xs font-semibold text-navy dark:text-saffron shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+            <span data-en="Indore's Trusted Defence Coaching • Since 2015" data-hi="इंदौर की भरोसेमंद डिफेंस कोचिंग • 2015 से">Indore's Trusted Defence Coaching • Since 2015</span>
+          </div>
+
+          <h1 class="font-heading text-[26px] leading-tight sm:text-4xl lg:text-5xl font-extrabold text-navy dark:text-white tracking-tight sm:leading-[1.14]">
+            <span data-en="Prepare for NDA, CDS, AFCAT & SSB Under Retired Officers." data-hi="सेवानिवृत्त अधिकारियों के मार्गदर्शन में NDA, CDS, AFCAT और SSB की तैयारी करें।">Prepare for NDA, CDS, AFCAT & SSB Under Retired Officers.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+            <span data-en="Complete Written Exam coaching, dedicated GTO Obstacle Ground, and morning physical training in Navlakha, Indore — mentored by Col. (Retd.) Manoj Burman & CDR Vikash Yadav." data-hi="संपूर्ण लिखित परीक्षा कोचिंग, समर्पित GTO ऑब्स्टेकल ग्राउंड, और नवलखा, इंदौर में सुबह की शारीरिक ट्रेनिंग — कर्नल (सेवानिवृत्त) मनोज बर्मन और कमांडर विकाश यादव के मार्गदर्शन में।">Complete Written Exam coaching, dedicated GTO Obstacle Ground, and morning physical training in Navlakha, Indore — mentored by <strong class="text-slate-900 dark:text-white font-semibold">Col. (Retd.) Manoj Burman</strong> & <strong class="text-slate-900 dark:text-white font-semibold">CDR Vikash Yadav</strong>.</span>
+          </p>
+
+          <div class="flex flex-col xs:flex-row sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <a href="#courses" class="btn-anim inline-flex items-center justify-center gap-2 bg-navy hover:bg-royal dark:bg-royal dark:hover:bg-royal-dark text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg transition shadow-sm">
+              <span data-en="View Courses & Fees" data-hi="कोर्स और फीस देखें">View Courses & Fees</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20counselling%20for%20Defence%20Exam%20%2F%20SSB%20preparation%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+              class="btn-anim inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-800 hover:bg-emerald2-pale dark:hover:bg-slate-700 text-emerald2 dark:text-emerald2-light border border-emerald-200 dark:border-emerald2/40 font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-lg transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span data-en="Chat on WhatsApp" data-hi="WhatsApp पर चैट करें">Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-sm text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+              <strong class="text-slate-800 dark:text-slate-100">4.6/5</strong>
+              <span data-en="Rating (1,400+ Reviews)" data-hi="रेटिंग (1,400+ समीक्षाएं)">Rating (1,400+ Reviews)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald2"></i>
+              <span data-en="180+ Recommended Cadets" data-hi="180+ सिफारिश किए गए कैडेट">180+ Recommended Cadets</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal fade-right">
+          <div class="floaty relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-lg shadow-saffron/10">
+            <img
+              src="https://images.unsplash.com/photo-1579912437766-7896df6d3cd3?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/800x650/0F2342/FFFFFF?text=Force+Defence+Academy+Indore'"
+              alt="Indian Armed Forces Cadets Parade & Training"
+              class="w-full h-56 sm:h-72 lg:h-[340px] object-cover rounded-xl"
+              loading="eager" />
+            <div class="p-3 sm:p-3.5 flex items-center justify-between gap-2 sm:gap-3">
+              <div class="min-w-0">
+                <p class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-saffron-dark dark:text-saffron" data-en="Admissions Open 2026" data-hi="प्रवेश खुले हैं 2026">Admissions Open 2026</p>
+                <p class="text-xs sm:text-sm font-bold text-navy dark:text-white leading-snug" data-en="Written + SSB Interview + Physical Ground" data-hi="लिखित + SSB इंटरव्यू + फिजिकल ग्राउंड">Written + SSB Interview + Physical Ground</p>
+              </div>
+              <span class="px-2 py-1 rounded bg-saffron-pale dark:bg-saffron/20 text-saffron-dark dark:text-saffron text-[10px] sm:text-xs font-bold shrink-0">
+                Indore
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats with color tints -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-12">
+        <div class="stat-card reveal fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-navy dark:border-t-royal rounded-xl p-4 sm:p-5" style="transition-delay:.05s">
+          <p class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy dark:text-royal-light">
+            <span class="counter" data-target="10">0</span>+
+            <span class="text-sm sm:text-base font-bold" data-en="Years" data-hi="साल">Years</span>
+          </p>
+          <p class="text-[11px] sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-en="Legacy in Indore (Est. 2015)" data-hi="इंदौर में विरासत (स्थापना 2015)">Legacy in Indore (Est. 2015)</p>
+        </div>
+        <div class="stat-card reveal fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-emerald2 dark:border-t-emerald2 rounded-xl p-4 sm:p-5" style="transition-delay:.12s">
+          <p class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald2 dark:text-emerald2-light">
+            <span class="counter" data-target="180">0</span>+
+          </p>
+          <p class="text-[11px] sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-en="NDA, CDS, AFCAT & TES Selections" data-hi="NDA, CDS, AFCAT और TES चयन">NDA, CDS, AFCAT & TES Selections</p>
+        </div>
+        <div class="stat-card reveal fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-saffron dark:border-t-saffron rounded-xl p-4 sm:p-5" style="transition-delay:.19s">
+          <p class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-saffron-dark dark:text-saffron">
+            <span data-en="Ex-Officers" data-hi="एक्स-ऑफिसर्स">Ex-Officers</span>
+          </p>
+          <p class="text-[11px] sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-en="Retired Army & Navy SSB Mentors" data-hi="सेवानिवृत्त सेना और नौसेना SSB मेंटर्स">Retired Army & Navy SSB Mentors</p>
+        </div>
+        <div class="stat-card reveal fade-up bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-4 border-t-amber-500 dark:border-t-amber-500 rounded-xl p-4 sm:p-5" style="transition-delay:.26s">
+          <p class="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-amber-500">4.6 ★</p>
+          <p class="text-[11px] sm:text-sm text-slate-500 dark:text-slate-400 mt-1" data-en="Rated by 1,400+ Aspirants" data-hi="1,400+ उम्मीदवारों द्वारा रेटेड">Rated by 1,400+ Aspirants</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. ABOUT ========== -->
+  <section id="about" class="py-14 sm:py-16 lg:py-20 bg-white dark:bg-slate-900">
+    <div id="campus" class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10 sm:mb-12 reveal fade-up">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-crimson/10 text-crimson dark:bg-crimson/20 dark:text-crimson-light text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="About Force Defence Academy" data-hi="फोर्स डिफेंस एकेडमी के बारे में">About Force Defence Academy</span>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Everything Under One Roof in Indore" data-hi="इंदौर में सब कुछ एक ही छत के नीचे">Everything Under One Roof in Indore</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 leading-relaxed" data-en="Located at Navlakha, Indore, we combine disciplined UPSC classroom teaching with our dedicated GTO obstacle ground and morning physical conditioning so aspirants prepare for both Written and SSB from Day 1." data-hi="नवलखा, इंदौर में स्थित, हम अनुशासित UPSC कक्षा शिक्षण को हमारे समर्पित GTO ऑब्स्टेकल ग्राउंड और सुबह की शारीरिक कंडीशनिंग के साथ जोड़ते हैं ताकि उम्मीदवार पहले दिन से ही लिखित और SSB दोनों की तैयारी करें।">Located at Navlakha, Indore, we combine disciplined UPSC classroom teaching with our dedicated GTO obstacle ground and morning physical conditioning so aspirants prepare for both Written and SSB from Day 1.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-navy dark:border-t-royal">
+          <img src="i1.png"
+               onerror="this.src='https://placehold.co/800x500/F1F5F9/0F2342?text=Smart+Classrooms'"
+               alt="AC Smart Classrooms" loading="lazy"
+               class="w-full h-44 sm:h-48 object-cover" />
+          <div class="p-5">
+            <h3 class="font-heading text-base sm:text-lg font-bold text-navy dark:text-white" data-en="UPSC Pattern Smart Classrooms" data-hi="UPSC पैटर्न स्मार्ट क्लासरूम">UPSC Pattern Smart Classrooms</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Concept-focused daily lectures for NDA, CDS & AFCAT with printed books, doubt sessions, and weekly OMR mock tests." data-hi="NDA, CDS और AFCAT के लिए प्रिंटेड बुक्स, डाउट सेशंस और साप्ताहिक OMR मॉक टेस्ट के साथ रोज़ कॉन्सेप्ट-फोकस्ड लेक्चर।">Concept-focused daily lectures for NDA, CDS & AFCAT with printed books, doubt sessions, and weekly OMR mock tests.</p>
+          </div>
+        </div>
+
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-saffron dark:border-t-saffron" style="transition-delay:.1s">
+          <img src="i2.png"
+               onerror="this.src='https://placehold.co/800x500/F1F5F9/0F2342?text=GTO+Ground'"
+               alt="Dedicated GTO Obstacle Ground" loading="lazy"
+               class="w-full h-44 sm:h-48 object-cover" />
+          <div class="p-5">
+            <h3 class="font-heading text-base sm:text-lg font-bold text-navy dark:text-white" data-en="Dedicated GTO Ground & SSB Camps" data-hi="समर्पित GTO ग्राउंड और SSB कैंप">Dedicated GTO Ground & SSB Camps</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Real PGT, HGT, Command Tasks, Individual Obstacles, TAT/WAT/SRT psychology tests & mock board interviews with chest numbers." data-hi="असली PGT, HGT, कमांड टास्क, इंडिविजुअल ऑब्स्टेकल्स, TAT/WAT/SRT साइकोलॉजी टेस्ट और चेस्ट नंबर के साथ मॉक बोर्ड इंटरव्यू।">Real PGT, HGT, Command Tasks, Individual Obstacles, TAT/WAT/SRT psychology tests & mock board interviews with chest numbers.</p>
+          </div>
+        </div>
+
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-emerald2 dark:border-t-emerald2 sm:col-span-2 md:col-span-1" style="transition-delay:.2s">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+               onerror="this.src='https://placehold.co/800x500/F1F5F9/0F2342?text=Morning+PT'"
+               alt="Morning Physical Training" loading="lazy"
+               class="w-full h-44 sm:h-48 object-cover" />
+          <div class="p-5">
+            <h3 class="font-heading text-base sm:text-lg font-bold text-navy dark:text-white" data-en="Morning Physical & Stamina Drills" data-hi="सुबह की फिजिकल और स्टैमिना ड्रिल">Morning Physical & Stamina Drills</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Daily outdoor PT, running, rope climb, and obstacle practice supervised by our Head of Physical Activities, Kapil Yadav." data-hi="हमारे हेड ऑफ फिजिकल एक्टिविटीज़, कपिल यादव की देखरेख में रोज़ आउटडोर PT, दौड़, रस्सी चढ़ना और ऑब्स्टेकल प्रैक्टिस।">Daily outdoor PT, running, rope climb, and obstacle practice supervised by our Head of Physical Activities, Kapil Yadav.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. COURSES ========== -->
+  <section id="courses" class="py-14 sm:py-16 lg:py-20 bg-slate-50 dark:bg-slate-950 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10 reveal fade-up">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-royal/10 text-royal dark:bg-royal/30 dark:text-royal-light text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="Courses & Fee Structure" data-hi="कोर्स और फीस संरचना">Courses & Fee Structure</span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Choose Your Target Entry" data-hi="अपना लक्ष्य प्रवेश चुनें">Choose Your Target Entry</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="course-filters">
+          <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy text-white transition" data-en="All Courses" data-hi="सभी कोर्स">All Courses</button>
+          <button data-filter="officer" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-royal transition" data-en="Officer Entries" data-hi="अधिकारी प्रवेश">Officer Entries</button>
+          <button data-filter="foundation" class="filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-saffron transition" data-en="Airmen & School" data-hi="एयरमैन और स्कूल">Airmen & School</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- NDA -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-royal" data-category="officer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-royal/10 dark:bg-royal/25 text-royal dark:text-royal-light text-[11px] sm:text-xs font-bold" data-en="10+2 Level" data-hi="10+2 स्तर">10+2 Level</span>
+              <span class="font-heading text-lg font-extrabold text-navy dark:text-white">₹55,000/-</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white">NDA (National Defence Academy)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="UPSC Written (Maths + GAT) + SSB Interview & Physical preparation for Army, Navy & Air Force wings." data-hi="थल सेना, नौसेना और वायुसेना के लिए UPSC लिखित (गणित + GAT) + SSB इंटरव्यू और फिजिकल की तैयारी।">UPSC Written (Maths + GAT) + SSB Interview & Physical preparation for Army, Navy & Air Force wings.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Complete Maths & GAT Classes" data-hi="संपूर्ण गणित और GAT क्लासेस">Complete Maths & GAT Classes</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="GTO Ground & SSB Guidance Included" data-hi="GTO ग्राउंड और SSB मार्गदर्शन शामिल">GTO Ground & SSB Guidance Included</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20the%20NDA%20Course%20(Fee%3A%20%E2%82%B955%2C000%2F-)%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-royal hover:bg-royal-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CDS -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-royal" data-category="officer" style="transition-delay:.08s">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-royal/10 dark:bg-royal/25 text-royal dark:text-royal-light text-[11px] sm:text-xs font-bold" data-en="Graduate Entry" data-hi="स्नातक प्रवेश">Graduate Entry</span>
+              <span class="font-heading text-lg font-extrabold text-navy dark:text-white">₹55,000/-</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white">CDS (Combined Defence Services)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Complete written & SSB preparation for IMA, INA, AFA & OTA entries with weekly mock tests." data-hi="IMA, INA, AFA और OTA प्रवेश के लिए साप्ताहिक मॉक टेस्ट के साथ संपूर्ण लिखित और SSB तैयारी।">Complete written & SSB preparation for IMA, INA, AFA & OTA entries with weekly mock tests.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="English, GK & Elementary Maths" data-hi="अंग्रेजी, GK और प्रारंभिक गणित">English, GK & Elementary Maths</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Post-Written SSB Board Mentorship" data-hi="लिखित के बाद SSB बोर्ड मेंटरशिप">Post-Written SSB Board Mentorship</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20the%20CDS%20Course%20(Fee%3A%20%E2%82%B955%2C000%2F-)%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-royal hover:bg-royal-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- AFCAT -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-royal" data-category="officer" style="transition-delay:.16s">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-royal/10 dark:bg-royal/25 text-royal dark:text-royal-light text-[11px] sm:text-xs font-bold" data-en="Air Force Officer" data-hi="वायुसेना अधिकारी">Air Force Officer</span>
+              <span class="font-heading text-lg font-extrabold text-navy dark:text-white">₹55,000/-</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white">AFCAT (Flying & Ground Duty)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Written + AFSB preparation for Flying Branch (SSC) and Ground Duty (Technical & Non-Technical)." data-hi="फ्लाइंग ब्रांच (SSC) और ग्राउंड ड्यूटी (टेक्निकल और नॉन-टेक्निकल) के लिए लिखित + AFSB तैयारी।">Written + AFSB preparation for Flying Branch (SSC) and Ground Duty (Technical & Non-Technical).</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Reasoning, Maths, English & GK" data-hi="रीज़निंग, गणित, अंग्रेजी और GK">Reasoning, Maths, English & GK</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="AFSB OIR & PPDT Screening Drills" data-hi="AFSB OIR और PPDT स्क्रीनिंग ड्रिल">AFSB OIR & PPDT Screening Drills</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20the%20AFCAT%20Course%20(Fee%3A%20%E2%82%B955%2C000%2F-)%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-royal hover:bg-royal-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- IAF X&Y -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-saffron" data-category="foundation">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-saffron/10 dark:bg-saffron/25 text-saffron-dark dark:text-saffron text-[11px] sm:text-xs font-bold" data-en="Airmen Selection" data-hi="एयरमैन चयन">Airmen Selection</span>
+              <span class="font-heading text-lg font-extrabold text-navy dark:text-white">₹30,000/-</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white">IAF Group X & Y</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Targeted written, physical (PFT) & adaptability training for Indian Air Force Airmen recruitment." data-hi="भारतीय वायुसेना एयरमैन भर्ती के लिए लक्षित लिखित, शारीरिक (PFT) और अनुकूलन प्रशिक्षण।">Targeted written, physical (PFT) & adaptability training for Indian Air Force Airmen recruitment.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Physics, Maths, English & RAGA" data-hi="भौतिकी, गणित, अंग्रेजी और RAGA">Physics, Maths, English & RAGA</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Phase-II GD & Physical Conditioning" data-hi="फेज़-II GD और फिजिकल कंडीशनिंग">Phase-II GD & Physical Conditioning</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20the%20IAF%20Group%20X%20%26%20Y%20Course%20(Fee%3A%20%E2%82%B930%2C000%2F-)%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-saffron hover:bg-saffron-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- SSB Camp -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-crimson" data-category="officer" style="transition-delay:.08s">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-crimson/10 dark:bg-crimson/25 text-crimson dark:text-crimson-light text-[11px] sm:text-xs font-bold" data-en="All SSB Entries" data-hi="सभी SSB प्रवेश">All SSB Entries</span>
+              <span class="font-heading text-sm font-bold text-crimson dark:text-crimson-light" data-en="Batch-Wise Fee" data-hi="बैच-वार फीस">Batch-Wise Fee</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white">5-Day SSB Interview Camp</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="Full chest-number SSB simulation with GTO ground tasks, psychology tests & personal interviews." data-hi="GTO ग्राउंड टास्क, साइकोलॉजी टेस्ट और पर्सनल इंटरव्यू के साथ पूर्ण चेस्ट-नंबर SSB सिमुलेशन।">Full chest-number SSB simulation with GTO ground tasks, psychology tests & personal interviews.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Mentored by Col. Burman & CDR Vikash Yadav" data-hi="कर्नल बर्मन और कमांडर विकाश यादव द्वारा मेंटरशिप">Mentored by Col. Burman & CDR Vikash Yadav</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Individual PIQ & Performance Feedback" data-hi="व्यक्तिगत PIQ और परफॉर्मेंस फीडबैक">Individual PIQ & Performance Feedback</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20the%20upcoming%205-Day%20SSB%20Interview%20Camp%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Foundation -->
+        <div class="course-card clean-card rounded-xl p-5 sm:p-6 flex flex-col justify-between reveal scale-in border-t-4 border-t-emerald2" data-category="foundation" style="transition-delay:.16s">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded bg-emerald2/10 dark:bg-emerald2/25 text-emerald2 dark:text-emerald2-light text-[11px] sm:text-xs font-bold" data-en="School & 11th/12th" data-hi="स्कूल और 11वीं/12वीं">School & 11th/12th</span>
+              <span class="font-heading text-sm font-bold text-emerald2 dark:text-emerald2-light" data-en="Enquire Now" data-hi="अभी पूछताछ करें">Enquire Now</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white" data-en="Foundation & School Entries" data-hi="फाउंडेशन और स्कूल प्रवेश">Foundation & School Entries</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-en="11th/12th NDA Foundation along with Sainik School (AISSEE), RIMC & Military School entrance prep." data-hi="सैनिक स्कूल (AISSEE), RIMC और मिलिट्री स्कूल प्रवेश की तैयारी के साथ 11वीं/12वीं NDA फाउंडेशन।">11th/12th NDA Foundation along with Sainik School (AISSEE), RIMC & Military School entrance prep.</p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-100 dark:border-slate-700 pt-4">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="School Board + NDA Integrated Batch" data-hi="स्कूल बोर्ड + NDA इंटीग्रेटेड बैच">School Board + NDA Integrated Batch</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald2 shrink-0"></i><span data-en="Sainik School, RIMC & RMS Coaching" data-hi="सैनिक स्कूल, RIMC और RMS कोचिंग">Sainik School, RIMC & RMS Coaching</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20want%20details%20about%20Foundation%20%26%20School%20Entries%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer"
+            class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-emerald2 hover:bg-emerald2-dark text-white text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i><span data-en="Enquire on WhatsApp" data-hi="WhatsApp पर पूछताछ करें">Enquire on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. LEADERS ========== -->
+  <section id="leaders" class="py-14 sm:py-16 lg:py-20 bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10 sm:mb-12 reveal fade-up">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-saffron/10 text-saffron-dark dark:bg-saffron/25 dark:text-saffron text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="Leadership & Faculty" data-hi="नेतृत्व और फैकल्टी">Leadership & Faculty</span>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Guided by Retired Officers & Subject Experts" data-hi="सेवानिवृत्त अधिकारियों और विषय विशेषज्ञों द्वारा मार्गदर्शित">Guided by Retired Officers & Subject Experts</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-2" data-en="Learn directly from Ex-SSB board assessors and experienced faculty members who mentor every cadet individually." data-hi="पूर्व SSB बोर्ड असेसर्स और अनुभवी फैकल्टी से सीधे सीखें जो हर कैडेट को व्यक्तिगत रूप से मेंटर करते हैं।">Learn directly from Ex-SSB board assessors and experienced faculty members who mentor every cadet individually.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 mb-6">
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-navy dark:border-t-royal">
+          <div class="h-56 sm:h-60 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <img src="http://forceacademyindore.com/uploads/teams/lakhan-yadav.jpg"
+                 onerror="this.src='https://placehold.co/600x600/0F2342/FFFFFF?text=Lakhan+Yadav'"
+                 alt="Lakhan Yadav" loading="lazy"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-navy/10 dark:bg-royal/25 text-navy dark:text-royal-light text-xs font-semibold" data-en="Founder & CEO" data-hi="संस्थापक और CEO">Founder & CEO</span>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white mt-2">Lakhan Yadav</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5" data-en="Leading Force Defence Academy since 2015, mentoring thousands of aspirants across Madhya Pradesh." data-hi="2015 से फोर्स डिफेंस एकेडमी का नेतृत्व कर रहे हैं, मध्य प्रदेश भर में हज़ारों उम्मीदवारों का मार्गदर्शन।">Leading Force Defence Academy since 2015, mentoring thousands of aspirants across Madhya Pradesh.</p>
+          </div>
+        </div>
+
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-crimson" style="transition-delay:.1s">
+          <div class="h-56 sm:h-60 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <img src="http://forceacademyindore.com/uploads/teams/manoj-burman-sir.png"
+                 onerror="this.src='https://placehold.co/600x600/0F2342/FFFFFF?text=Col.+Manoj+Burman'"
+                 alt="Col. Manoj Burman" loading="lazy"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-red-50 dark:bg-crimson/25 text-crimson dark:text-crimson-light text-xs font-semibold" data-en="Ex-Army Officer" data-hi="पूर्व सेना अधिकारी">Ex-Army Officer</span>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white mt-2">Col. (Retd.) Manoj Burman Sir</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5" data-en="Retired Indian Army Officer guiding candidates on OLQs, board psychology & personal interviews." data-hi="सेवानिवृत्त भारतीय सेना अधिकारी, OLQ, बोर्ड साइकोलॉजी और पर्सनल इंटरव्यू पर मार्गदर्शन।">Retired Indian Army Officer guiding candidates on OLQs, board psychology & personal interviews.</p>
+          </div>
+        </div>
+
+        <div class="clean-card img-zoom reveal fade-up rounded-xl overflow-hidden border-t-4 border-t-saffron sm:col-span-2 md:col-span-1" style="transition-delay:.2s">
+          <div class="h-56 sm:h-60 bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <img src="http://forceacademyindore.com/uploads/teams/commander-vikas-yadav.jpg"
+                 onerror="this.src='https://placehold.co/600x600/0F2342/FFFFFF?text=CDR+Vikash+Yadav'"
+                 alt="CDR Vikash Yadav" loading="lazy"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="p-5">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-saffron/10 dark:bg-saffron/25 text-saffron-dark dark:text-saffron text-xs font-semibold" data-en="GTO Expert" data-hi="GTO विशेषज्ञ">GTO Expert</span>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white mt-2">CDR Vikash Yadav Sir</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5" data-en="Specialist in GTO outdoor obstacle tasks, group discussions, lecturettes & command tasks." data-hi="GTO आउटडोर ऑब्स्टेकल टास्क, ग्रुप डिस्कशन, लेक्चरेट और कमांड टास्क के विशेषज्ञ।">Specialist in GTO outdoor obstacle tasks, group discussions, lecturettes & command tasks.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- <div class="clean-card reveal fade-up rounded-xl p-4 text-center">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/200x200/E2E8F0/0F2342?text=KY'"
+               alt="Kapil Yadav" loading="lazy"
+               class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover mx-auto mb-2.5 border-2 border-saffron/30" />
+          <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Kapil Yadav</h4>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-en="Head of Physical Activities" data-hi="हेड ऑफ फिजिकल एक्टिविटीज़">Head of Physical Activities</p>
+        </div> -->
+        <div class="clean-card reveal fade-up rounded-xl p-4 text-center" style="transition-delay:.05s">
+          <img src="http://forceacademyindore.com/uploads/teams/mahender-yadav.jpg?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/200x200/E2E8F0/0F2342?text=MY'"
+               alt="Mahendra Yadav" loading="lazy"
+               class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover mx-auto mb-2.5 border-2 border-royal/30" />
+          <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Mahendra Yadav</h4>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-en="Faculty of Geography" data-hi="भूगोल संकाय">Faculty of Geography</p>
+        </div>
+        <div class="clean-card reveal fade-up rounded-xl p-4 text-center" style="transition-delay:.1s">
+          <img src="http://forceacademyindore.com/uploads/teams/rahul.jpg?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/200x200/E2E8F0/0F2342?text=RY'"
+               alt="Rahul Yadav" loading="lazy"
+               class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover mx-auto mb-2.5 border-2 border-emerald2/30" />
+          <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Rahul Yadav</h4>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-en="Faculty of Mathematics" data-hi="गणित संकाय">Faculty of Mathematics</p>
+        </div>
+        <div class="clean-card reveal fade-up rounded-xl p-4 text-center" style="transition-delay:.15s">
+          <img src="http://forceacademyindore.com/uploads/teams/sonu-gupta-maths-faculty.jpg?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/200x200/E2E8F0/0F2342?text=SG'"
+               alt="Sonu Gupta" loading="lazy"
+               class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover mx-auto mb-2.5 border-2 border-crimson/30" />
+          <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Sonu Gupta</h4>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-en="Faculty of Mathematics" data-hi="गणित संकाय">Faculty of Mathematics</p>
+        </div>
+        <div class="clean-card reveal fade-up rounded-xl p-4 text-center col-span-2 sm:col-span-1" style="transition-delay:.2s">
+          <img src="http://forceacademyindore.com/uploads/teams/akshay.jpg?auto=format&fit=crop&w=300&q=80"
+               onerror="this.src='https://placehold.co/200x200/E2E8F0/0F2342?text=AR'"
+               alt="Akshay Rajput" loading="lazy"
+               class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover mx-auto mb-2.5 border-2 border-navy/30" />
+          <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Akshay Rajput</h4>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-en="Faculty of History & Polity" data-hi="इतिहास और राजनीति संकाय">Faculty of History & Polity</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 7. SELECTIONS ========== -->
+  <section id="selections" class="py-14 sm:py-16 lg:py-20 bg-slate-50 dark:bg-slate-950 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 reveal fade-up">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald2/10 text-emerald2 dark:bg-emerald2/25 dark:text-emerald2-light text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="Verified SSB Recommendations" data-hi="सत्यापित SSB सिफारिशें">Verified SSB Recommendations</span>
+          <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Recent Cadet Success Stories" data-hi="हालिया कैडेट सफलता की कहानियां">Recent Cadet Success Stories</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] sm:text-xs font-bold text-navy dark:text-slate-200">
+          <span class="px-2.5 py-1.5 rounded-md bg-white dark:bg-slate-800 border border-emerald2/30">NDA</span>
+          <span class="px-2.5 py-1.5 rounded-md bg-white dark:bg-slate-800 border border-emerald2/30">AFCAT</span>
+          <span class="px-2.5 py-1.5 rounded-md bg-white dark:bg-slate-800 border border-emerald2/30">NAVY</span>
+          <span class="px-2.5 py-1.5 rounded-md bg-white dark:bg-slate-800 border border-emerald2/30">TES</span>
+          <span class="px-2.5 py-1.5 rounded-md bg-white dark:bg-slate-800 border border-emerald2/30">SSC TECH</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 sm:gap-6">
+        <div class="clean-card reveal fade-left rounded-xl p-5 sm:p-6 flex flex-col justify-between border-l-4 border-l-emerald2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald2-pale dark:bg-emerald2/20 text-emerald2 dark:text-emerald2-light text-[11px] sm:text-xs font-bold">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+              <span data-en="RECOMMENDED: NDA 153 (19 SSB Allahabad)" data-hi="सिफारिश: NDA 153 (19 SSB इलाहाबाद)">RECOMMENDED: NDA 153 (19 SSB Allahabad)</span>
+            </span>
+            <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed mt-3.5" data-en='"Recommended in my first SSB attempt! Was part of FDA&apos;s 5-day SSB camp (Chest No. 41). Thanks to FDA assessors for valuable feedback that fixed my mistakes."' data-hi='"अपने पहले SSB प्रयास में सिफारिश! FDA के 5-दिवसीय SSB कैंप (चेस्ट नंबर 41) का हिस्सा था। FDA असेसर्स को धन्यवाद जिनके कीमती फीडबैक ने मेरी गलतियों को ठीक किया।"'>"Recommended in my first SSB attempt! Was part of FDA's 5-day SSB camp (Chest No. 41). Thanks to FDA assessors for valuable feedback that fixed my mistakes."</p>
+          </div>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/0F2342/FFFFFF?text=RR'" alt="Rohan Rawat" loading="lazy" class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Rohan Rawat</h4>
+              <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400" data-en="Chest No. 41 • 5-Day SSB Camp Cadet" data-hi="चेस्ट नंबर 41 • 5-दिवसीय SSB कैंप कैडेट">Chest No. 41 • 5-Day SSB Camp Cadet</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="clean-card reveal fade-right rounded-xl p-5 sm:p-6 flex flex-col justify-between border-l-4 border-l-royal">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-royal/10 dark:bg-royal/25 text-royal dark:text-royal-light text-[11px] sm:text-xs font-bold">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+              <span data-en="RECOMMENDED: AFCAT" data-hi="सिफारिश: AFCAT">RECOMMENDED: AFCAT</span>
+            </span>
+            <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed mt-3.5" data-en='"Started my journey in 2022 and faced multiple screenouts and rejections, but Lakhan Sir kept believing in me. I dedicate this recommendation to his trust and guidance."' data-hi='"2022 में अपनी यात्रा शुरू की और कई स्क्रीनआउट और रिजेक्शन का सामना किया, लेकिन लखन सर ने मुझ पर भरोसा बनाए रखा। यह सिफारिश उनके भरोसे और मार्गदर्शन को समर्पित करता हूं।"'>"Started my journey in 2022 and faced multiple screenouts and rejections, but Lakhan Sir kept believing in me. I dedicate this recommendation to his trust and guidance."</p>
+          </div>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/0F2342/FFFFFF?text=SC'" alt="Sidhant Choudhry" loading="lazy" class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Sidhant Choudhry</h4>
+              <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400" data-en="Recommended for Indian Air Force (AFCAT)" data-hi="भारतीय वायुसेना के लिए सिफारिश (AFCAT)">Recommended for Indian Air Force (AFCAT)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="clean-card reveal fade-left rounded-xl p-5 sm:p-6 flex flex-col justify-between border-l-4 border-l-emerald2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald2-pale dark:bg-emerald2/20 text-emerald2 dark:text-emerald2-light text-[11px] sm:text-xs font-bold">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+              <span data-en="RECOMMENDED: NDA 155 (20 SSB Bhopal)" data-hi="सिफारिश: NDA 155 (20 SSB भोपाल)">RECOMMENDED: NDA 155 (20 SSB Bhopal)</span>
+            </span>
+            <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed mt-3.5" data-en='"From Bareily, MP — got recommended for NDA 155 from 20 SSB Bhopal. Thank you so much sir for your wonderful guidance."' data-hi='"बरेली, MP से — 20 SSB भोपाल से NDA 155 के लिए सिफारिश मिली। आपके अद्भुत मार्गदर्शन के लिए बहुत-बहुत धन्यवाद सर।"'>"From Bareily, MP — got recommended for NDA 155 from 20 SSB Bhopal. Thank you so much sir for your wonderful guidance."</p>
+          </div>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/0F2342/FFFFFF?text=PD'" alt="Pratigya Dwivedi" loading="lazy" class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Pratigya Dwivedi</h4>
+              <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400" data-en="Bareily, MP • 20 SSB Bhopal" data-hi="बरेली, MP • 20 SSB भोपाल">Bareily, MP • 20 SSB Bhopal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="clean-card reveal fade-right rounded-xl p-5 sm:p-6 flex flex-col justify-between border-l-4 border-l-saffron">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-saffron/10 dark:bg-saffron/25 text-saffron-dark dark:text-saffron text-[11px] sm:text-xs font-bold">
+              <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+              <span data-en="RECOMMENDED: SSC TECH (34 SSB Prayagraj)" data-hi="सिफारिश: SSC TECH (34 SSB प्रयागराज)">RECOMMENDED: SSC TECH (34 SSB Prayagraj)</span>
+            </span>
+            <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed mt-3.5" data-en='"Jai Hind Sir! Got recommended from 34 SSB Prayagraj as a fresher. Thanks a lot for the SSB guidance."' data-hi='"जय हिंद सर! फ्रेशर के रूप में 34 SSB प्रयागराज से सिफारिश मिली। SSB मार्गदर्शन के लिए बहुत-बहुत धन्यवाद।"'>"Jai Hind Sir! Got recommended from 34 SSB Prayagraj as a fresher. Thanks a lot for the SSB guidance."</p>
+          </div>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80" onerror="this.src='https://placehold.co/120x120/0F2342/FFFFFF?text=CS'" alt="Chirayu Sood" loading="lazy" class="w-11 h-11 rounded-full object-cover" />
+            <div>
+              <h4 class="font-heading text-sm sm:text-base font-bold text-navy dark:text-white">Chirayu Sood</h4>
+              <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400" data-en="Fresher • 34 SSB Prayagraj" data-hi="फ्रेशर • 34 SSB प्रयागराज">Fresher • 34 SSB Prayagraj</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 8. CONTACT ========== -->
+  <section id="contact" class="py-14 sm:py-16 lg:py-20 bg-white dark:bg-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8 sm:mb-12 reveal fade-up">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-crimson/10 text-crimson dark:bg-crimson/20 dark:text-crimson-light text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="Contact & Campus Visit" data-hi="संपर्क और कैंपस विजिट">Contact & Campus Visit</span>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Book Free Counselling or Visit Indore Campus" data-hi="मुफ्त परामर्श बुक करें या इंदौर कैंपस पर आएं">Book Free Counselling or Visit Indore Campus</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div class="lg:col-span-6 space-y-5 sm:space-y-6 reveal fade-left">
+          <div class="clean-card rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-crimson shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-navy dark:text-white" data-en="Campus Address" data-hi="कैंपस का पता">Campus Address</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-en="159 Sajan Nagar, Navlakha (Above SBI), Indore, MP – 452001" data-hi="159 साजन नगर, नवलखा (SBI के ऊपर), इंदौर, MP – 452001">159 Sajan Nagar, Navlakha (Above SBI), Indore, MP – 452001</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone-call" class="w-5 h-5 text-emerald2 shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-navy dark:text-white" data-en="Phone / WhatsApp" data-hi="फोन / WhatsApp">Phone / WhatsApp</h4>
+                <a href="tel:+919826049151" class="text-sm font-semibold text-emerald2 dark:text-emerald2-light hover:underline mt-0.5 inline-block">+91-9826049151</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-royal shrink-0 mt-0.5"></i>
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-navy dark:text-white" data-en="Email" data-hi="ईमेल">Email</h4>
+                <a href="mailto:forcedefenceacademy@gmail.com" class="text-sm text-slate-600 dark:text-slate-300 hover:text-navy dark:hover:text-royal-light mt-0.5 inline-block break-all">forcedefenceacademy@gmail.com</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-saffron shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-navy dark:text-white" data-en="Working Hours" data-hi="कार्य समय">Working Hours</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-en="Mon – Sat, 08:00 AM – 08:00 PM" data-hi="सोम – शनि, सुबह 08:00 – रात 08:00">Mon – Sat, 08:00 AM – 08:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 h-56 sm:h-60">
+            <iframe title="Force Defence Academy Navlakha Indore Map"
+              src="https://www.google.com/maps?q=Force+Defence+Academy+159+Sajan+Nagar+Navlakha+Indore+452001&output=embed"
+              class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 clean-card rounded-xl p-5 sm:p-8 bg-slate-50/60 dark:bg-slate-800/40 reveal fade-right">
+          <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white" data-en="Request Callback / WhatsApp Counselling" data-hi="कॉलबैक / WhatsApp परामर्श का अनुरोध करें">Request Callback / WhatsApp Counselling</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 mb-5 sm:mb-6" data-en="Enter your details to connect directly with our Indore admissions desk on WhatsApp." data-hi="WhatsApp पर हमारे इंदौर एडमिशन डेस्क से सीधे जुड़ने के लिए अपना विवरण दर्ज करें।">Enter your details to connect directly with our Indore admissions desk on WhatsApp.</p>
+
+          <form id="enquiry-form" class="space-y-4" novalidate>
+            <div>
+              <label for="fullName" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-en="Full Name *" data-hi="पूरा नाम *">Full Name *</label>
+              <input type="text" id="fullName" required data-en-ph="Enter your full name" data-hi-ph="अपना पूरा नाम दर्ज करें" placeholder="Enter your full name"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 transition" />
+              <p id="err-name" class="hidden text-xs text-crimson mt-1" data-en="Please enter your full name." data-hi="कृपया अपना पूरा नाम दर्ज करें।">Please enter your full name.</p>
+            </div>
+            <div>
+              <label for="mobileNumber" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-en="Mobile / WhatsApp Number *" data-hi="मोबाइल / WhatsApp नंबर *">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="mobileNumber" required data-en-ph="e.g., 9826049151" data-hi-ph="जैसे, 9826049151" placeholder="e.g., 9826049151" inputmode="numeric"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 transition" />
+              <p id="err-mobile" class="hidden text-xs text-crimson mt-1" data-en="Please enter a valid 10-digit mobile number." data-hi="कृपया वैध 10-अंकीय मोबाइल नंबर दर्ज करें।">Please enter a valid 10-digit mobile number.</p>
+            </div>
+            <div>
+              <label for="targetCourse" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-en="Target Course *" data-hi="लक्ष्य कोर्स *">Target Course *</label>
+              <select id="targetCourse" required
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 transition">
+                <option value="" data-en="Select Course" data-hi="कोर्स चुनें">Select Course</option>
+                <option value="NDA" data-en="NDA — ₹55,000/-" data-hi="NDA — ₹55,000/-">NDA — ₹55,000/-</option>
+                <option value="CDS" data-en="CDS — ₹55,000/-" data-hi="CDS — ₹55,000/-">CDS — ₹55,000/-</option>
+                <option value="AFCAT" data-en="AFCAT — ₹55,000/-" data-hi="AFCAT — ₹55,000/-">AFCAT — ₹55,000/-</option>
+                <option value="IAF" data-en="IAF Group X & Y — ₹30,000/-" data-hi="IAF ग्रुप X & Y — ₹30,000/-">IAF Group X & Y — ₹30,000/-</option>
+                <option value="SSB" data-en="5-Day SSB Interview Camp" data-hi="5-दिवसीय SSB इंटरव्यू कैंप">5-Day SSB Interview Camp</option>
+                <option value="Foundation" data-en="Foundation / Sainik School / RIMC" data-hi="फाउंडेशन / सैनिक स्कूल / RIMC">Foundation / Sainik School / RIMC</option>
+              </select>
+              <p id="err-course" class="hidden text-xs text-crimson mt-1" data-en="Please select a course." data-hi="कृपया एक कोर्स चुनें।">Please select a course.</p>
+            </div>
+            <div>
+              <label for="message" class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-en="Message (Optional)" data-hi="संदेश (वैकल्पिक)">Message (Optional)</label>
+              <textarea id="message" rows="3" data-en-ph="Your qualification or query..." data-hi-ph="आपकी योग्यता या प्रश्न..." placeholder="Your qualification or query..."
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-royal focus:ring-2 focus:ring-royal/20 transition resize-y"></textarea>
+            </div>
+
+            <button type="submit"
+              class="btn-anim w-full bg-gradient-to-r from-crimson to-saffron hover:from-crimson-dark hover:to-saffron-dark text-white font-semibold text-sm sm:text-base py-3 px-5 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer">
+              <span data-en="Submit & Open WhatsApp" data-hi="सबमिट करें और WhatsApp खोलें">Submit & Open WhatsApp</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 9. SOCIAL MEDIA / INSTAGRAM PREVIEW ========== -->
+  <section id="social" class="py-14 sm:py-16 lg:py-20 bg-slate-50 dark:bg-slate-950 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10 sm:mb-12 reveal fade-up">
+        <span class="inline-block px-2.5 py-1 rounded-md bg-saffron/10 text-saffron-dark dark:bg-saffron/25 dark:text-saffron text-[11px] sm:text-xs font-bold uppercase tracking-wider" data-en="Follow Us" data-hi="हमें फॉलो करें">Follow Us</span>
+        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy dark:text-white mt-2" data-en="Stay Connected with Force Defence Academy" data-hi="फोर्स डिफेंस एकेडमी से जुड़े रहें">Stay Connected with Force Defence Academy</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-2" data-en="Get daily defence updates, SSB tips, and success stories directly from our Instagram page." data-hi="हमारे Instagram पेज से रोज़ाना डिफेंस अपडेट, SSB टिप्स और सक्सेस स्टोरीज़ पाएं।">Get daily defence updates, SSB tips, and success stories directly from our Instagram page.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <!-- Instagram Preview Card -->
+        <div class="lg:col-span-6 reveal fade-left">
+          <div class="clean-card rounded-2xl overflow-hidden">
+            <!-- Gradient Header Bar -->
+            <div class="ig-gradient h-2 w-full"></div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Profile Avatar with Instagram Ring -->
+                <a href="https://www.instagram.com/forcedefenceacademy" target="_blank" rel="noopener noreferrer" class="shrink-0 ig-ring">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center overflow-hidden">
+                    <!-- Using the FDA logo as avatar placeholder -->
+                    <div class="w-full h-full bg-gradient-to-br from-navy to-royal flex items-center justify-center text-white font-heading font-extrabold text-xl sm:text-2xl">
+                      FDA
+                    </div>
+                  </div>
+                </a>
+
+                <div class="flex-1 min-w-0">
+                  <a href="https://www.instagram.com/forcedefenceacademy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 group">
+                    <h3 class="font-heading text-lg sm:text-xl font-bold text-navy dark:text-white group-hover:text-royal dark:group-hover:text-royal-light transition">
+                      @forcedefenceacademy
+                    </h3>
+                    <i data-lucide="badge-check" class="w-4 h-4 text-saffron fill-saffron/20"></i>
+                  </a>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Force Defence Academy Indore</p>
+                  <div class="flex items-center gap-4 mt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    <span><strong class="text-navy dark:text-white">32K</strong> followers</span>
+                    <span><strong class="text-navy dark:text-white">24</strong> following</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bio -->
+              <div class="mt-4 text-sm text-slate-600 dark:text-slate-300 space-y-1">
+                <p data-en="Training for NDA | CDS | AFCAT & More ✈️" data-hi="NDA | CDS | AFCAT और अधिक के लिए ट्रेनिंग ✈️">Training for NDA | CDS | AFCAT & More ✈️</p>
+                <p data-en="SSB Interview Guidance" data-hi="SSB इंटरव्यू मार्गदर्शन">SSB Interview Guidance</p>
+                <p class="text-royal dark:text-royal-light font-medium" data-en="Join us: 9165507006" data-hi="जुड़ें: 9165507006">Join us: 9165507006</p>
+              </div>
+
+              <!-- Follow Button -->
+              <a href="https://www.instagram.com/forcedefenceacademy" target="_blank" rel="noopener noreferrer"
+                class="btn-anim mt-5 w-full inline-flex items-center justify-center gap-2 ig-gradient text-white font-semibold text-sm py-3 px-5 rounded-lg transition shadow-sm hover:shadow-md">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span data-en="Follow on Instagram" data-hi="Instagram पर फॉलो करें">Follow on Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info / Why Follow -->
+        <div class="lg:col-span-6 space-y-4 reveal fade-right">
+          <div class="clean-card rounded-xl p-5 flex items-start gap-3">
+            <i data-lucide="newspaper" class="w-5 h-5 text-saffron shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="font-heading text-base font-bold text-navy dark:text-white" data-en="Daily Defence Updates" data-hi="रोज़ाना डिफेंस अपडेट">Daily Defence Updates</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-en="Get notified about NDA, CDS, AFCAT notifications, exam dates, and results." data-hi="NDA, CDS, AFCAT नोटिफिकेशन, परीक्षा तिथियों और परिणामों के बारे में सूचित रहें।">Get notified about NDA, CDS, AFCAT notifications, exam dates, and results.</p>
+            </div>
+          </div>
+          <div class="clean-card rounded-xl p-5 flex items-start gap-3">
+            <i data-lucide="lightbulb" class="w-5 h-5 text-royal shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="font-heading text-base font-bold text-navy dark:text-white" data-en="SSB Tips & Tricks" data-hi="SSB टिप्स और ट्रिक्स">SSB Tips & Tricks</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-en="Expert guidance on PPDT, TAT, WAT, GTO tasks, and personal interviews." data-hi="PPDT, TAT, WAT, GTO टास्क और पर्सनल इंटरव्यू पर विशेषज्ञ मार्गदर्शन।">Expert guidance on PPDT, TAT, WAT, GTO tasks, and personal interviews.</p>
+            </div>
+          </div>
+          <div class="clean-card rounded-xl p-5 flex items-start gap-3">
+            <i data-lucide="trophy" class="w-5 h-5 text-emerald2 shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="font-heading text-base font-bold text-navy dark:text-white" data-en="Success Stories" data-hi="सफलता की कहानियां">Success Stories</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-0.5" data-en="Celebrate our recommended cadets and learn from their journeys." data-hi="हमारे सिफारिश किए गए कैडेट्स का जश्न मनाएं और उनकी यात्राओं से सीखें।">Celebrate our recommended cadets and learn from their journeys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10. FOOTER ========== -->
+  <footer class="bg-navy dark:bg-slate-950 text-slate-300 pt-12 sm:pt-14 pb-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-white to-saffron-pale text-navy font-heading font-extrabold flex items-center justify-center text-sm">FDA</div>
+            <span class="font-heading text-base sm:text-lg font-bold text-white">Force Defence Academy</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-en="Indore's premier defence coaching institute for NDA, CDS, AFCAT, IAF Group X & Y, and 5-Day SSB Interview Camps since 2015." data-hi="2015 से NDA, CDS, AFCAT, IAF ग्रुप X & Y और 5-दिवसीय SSB इंटरव्यू कैंप के लिए इंदौर का प्रमुख डिफेंस कोचिंग संस्थान।">Indore's premier defence coaching institute for NDA, CDS, AFCAT, IAF Group X & Y, and 5-Day SSB Interview Camps since 2015.</p>
+        </div>
+
+        <div>
+          <h4 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-3" data-en="Popular Courses" data-hi="लोकप्रिय कोर्स">Popular Courses</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li><a href="#courses" class="hover:text-saffron transition" data-en="NDA Written + SSB Coaching" data-hi="NDA लिखित + SSB कोचिंग">NDA Written + SSB Coaching</a></li>
+            <li><a href="#courses" class="hover:text-saffron transition" data-en="CDS (IMA, INA, AFA & OTA)" data-hi="CDS (IMA, INA, AFA और OTA)">CDS (IMA, INA, AFA & OTA)</a></li>
+            <li><a href="#courses" class="hover:text-saffron transition" data-en="AFCAT & AFSB Preparation" data-hi="AFCAT और AFSB तैयारी">AFCAT & AFSB Preparation</a></li>
+            <li><a href="#courses" class="hover:text-saffron transition" data-en="IAF Group X & Y" data-hi="IAF ग्रुप X & Y">IAF Group X & Y</a></li>
+            <li><a href="#courses" class="hover:text-saffron transition" data-en="5-Day SSB Interview Camp" data-hi="5-दिवसीय SSB इंटरव्यू कैंप">5-Day SSB Interview Camp</a></li>
+          </ul>
+        </div>
+
+        <div class="sm:col-span-2 md:col-span-1">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-3" data-en="Indore Campus" data-hi="इंदौर कैंपस">Indore Campus</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li data-en="159 Sajan Nagar, Navlakha (Above SBI), Indore – 452001" data-hi="159 साजन नगर, नवलखा (SBI के ऊपर), इंदौर – 452001">159 Sajan Nagar, Navlakha (Above SBI), Indore – 452001</li>
+            <li><span data-en="Phone: " data-hi="फोन: ">Phone: </span><a href="tel:+919826049151" class="text-white hover:text-saffron hover:underline">+91-9826049151</a></li>
+            <li class="break-all"><span data-en="Email: " data-hi="ईमेल: ">Email: </span>forcedefenceacademy@gmail.com</li>
+            <li data-en="Mon – Sat: 08:00 AM – 08:00 PM" data-hi="सोम – शनि: सुबह 08:00 – रात 08:00">Mon – Sat: 08:00 AM – 08:00 PM</li>
+          </ul>
+
+          <!-- Social Icons -->
+          <div class="flex items-center gap-3 mt-4">
+            <a href="https://www.instagram.com/forcedefenceacademy" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+              class="w-9 h-9 rounded-lg bg-white/5 hover:bg-gradient-to-br hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/919826049151" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+              class="w-9 h-9 rounded-lg bg-white/5 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+            <a href="tel:+919826049151" aria-label="Call"
+              class="w-9 h-9 rounded-lg bg-white/5 hover:bg-saffron text-slate-300 hover:text-white flex items-center justify-center transition">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 text-center sm:text-left">
+        <p data-en="© 2026 Force Defence Academy, Indore. All Rights Reserved." data-hi="© 2026 फोर्स डिफेंस एकेडमी, इंदौर। सर्वाधिकार सुरक्षित।">© 2026 Force Defence Academy, Indore. All Rights Reserved.</p>
+        <p class="flex items-center gap-1.5">
+          <span data-en="Jai Hind" data-hi="जय हिंद">Jai Hind</span>
+          <span>🇮🇳</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/919826049151?text=Jai%20Hind%20Sir!%20I%20would%20like%20to%20enquire%20about%20courses%20at%20Force%20Defence%20Academy%2C%20Indore." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-lg text-sm font-semibold transition active:scale-95">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline" data-en="WhatsApp Us" data-hi="WhatsApp करें">WhatsApp Us</span>
+  </a>
+
+  <!-- Toast -->
+  <div id="toast" role="status"
+    class="fixed top-20 right-3 left-3 sm:left-auto sm:right-5 z-50 sm:max-w-xs w-auto bg-navy dark:bg-slate-800 text-white p-4 rounded-xl shadow-xl border border-white/15 translate-x-[130%] opacity-0">
+    <p class="text-sm font-bold" data-en="Enquiry Ready!" data-hi="पूछताछ तैयार!">Enquiry Ready!</p>
+    <p class="text-xs text-slate-300 mt-1" data-en="Opening WhatsApp (+91-9826049151) with your details..." data-hi="आपके विवरण के साथ WhatsApp (+91-9826049151) खोल रहा है...">Opening WhatsApp (+91-9826049151) with your details...</p>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      /* ========== THEME TOGGLE ========== */
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconDark = themeToggle.querySelector('.theme-icon-dark');
+      const iconLight = themeToggle.querySelector('.theme-icon-light');
+
+      const applyTheme = (isDark) => {
+        document.documentElement.classList.toggle('dark', isDark);
+        iconDark.classList.toggle('hidden', !isDark);
+        iconLight.classList.toggle('hidden', isDark);
+      };
+
+      applyTheme(document.documentElement.classList.contains('dark'));
+
+      themeToggle.addEventListener('click', () => {
+        const willBeDark = !document.documentElement.classList.contains('dark');
+        applyTheme(willBeDark);
+        localStorage.setItem('fda-theme', willBeDark ? 'dark' : 'light');
+      });
+
+      /* ========== LANGUAGE TOGGLE ========== */
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+
+      const applyLanguage = (lang) => {
+        document.querySelectorAll('[data-en]').forEach((el) => {
+          const val = el.getAttribute(`data-${lang}`);
+          if (val !== null && val !== '') el.textContent = val;
+        });
+        document.querySelectorAll('[data-en-ph]').forEach((el) => {
+          const val = el.getAttribute(`data-${lang}-ph`);
+          if (val !== null) el.placeholder = val;
+        });
+        document.querySelectorAll('select option[data-en]').forEach((el) => {
+          const val = el.getAttribute(`data-${lang}`);
+          if (val !== null) el.textContent = val;
+        });
+        document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+        langLabel.textContent = lang === 'hi' ? 'EN' : 'हिंदी';
+        localStorage.setItem('fda-lang', lang);
+      };
+
+      const savedLang = localStorage.getItem('fda-lang') || 'en';
+      applyLanguage(savedLang);
+
+      langToggle.addEventListener('click', () => {
+        const current = document.documentElement.lang === 'hi' ? 'hi' : 'en';
+        applyLanguage(current === 'hi' ? 'en' : 'hi');
+      });
+
+      /* ========== MOBILE MENU ========== */
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      let menuOpen = false;
+
+      const toggleMenu = (open) => {
+        menuOpen = open;
+        mobileMenu.classList.toggle('open', open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      menuBtn.addEventListener('click', () => toggleMenu(!menuOpen));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) =>
+        link.addEventListener('click', () => toggleMenu(false))
+      );
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024 && menuOpen) toggleMenu(false);
+      });
+
+      /* ========== COURSE FILTER ========== */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const courseCards = document.querySelectorAll('.course-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('bg-navy', 'text-white');
+            b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+          });
+          btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-700');
+          btn.classList.add('bg-navy', 'text-white');
+
+          const filter = btn.getAttribute('data-filter');
+          courseCards.forEach((card) => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            if (match) {
+              card.classList.remove('hidden');
+              card.classList.add('is-visible');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* ========== SCROLL REVEAL ========== */
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* ========== COUNTERS ========== */
+      const counters = document.querySelectorAll('.counter');
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = parseInt(el.dataset.target || '0', 10);
+            const duration = 1400;
+            const start = performance.now();
+            const tick = (now) => {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.floor(eased * target).toString();
+              if (progress < 1) requestAnimationFrame(tick);
+              else el.textContent = target.toString();
+            };
+            requestAnimationFrame(tick);
+            obs.unobserve(el);
+          });
+        },
+        { threshold: 0.5 }
+      );
+      counters.forEach((c) => counterObserver.observe(c));
+
+      /* ========== FORM ========== */
+      const form = document.getElementById('enquiry-form');
+      const toast = document.getElementById('toast');
+
+      const showToast = () => {
+        toast.classList.remove('translate-x-[130%]', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-x-[130%]', 'opacity-0');
+        }, 3800);
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const mobile = document.getElementById('mobileNumber').value.trim();
+        const course = document.getElementById('targetCourse').value.trim();
+        const msg = document.getElementById('message').value.trim() || 'Interested in Free Counselling.';
+
+        const validName = name.length >= 2;
+        const validMobile = mobile.replace(/\D/g, '').length >= 10;
+        const validCourse = course.length > 0;
+
+        document.getElementById('err-name').classList.toggle('hidden', validName);
+        document.getElementById('err-mobile').classList.toggle('hidden', validMobile);
+        document.getElementById('err-course').classList.toggle('hidden', validCourse);
+
+        if (!validName || !validMobile || !validCourse) return;
+
+        const text =
+          `Jai Hind Sir! New Enquiry from FDA Indore Website:\n\n` +
+          `Name: ${name}\n` +
+          `Mobile: ${mobile}\n` +
+          `Course: ${course}\n` +
+          `Message: ${msg}`;
+
+        showToast();
+        setTimeout(() => {
+          window.open(`https://wa.me/919826049151?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+          form.reset();
+        }, 650);
+      });
+    });
+  </script>
+</body>
+</html>

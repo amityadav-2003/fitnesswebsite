@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Hub Pawan | Red Glass</title>
+    <meta name="description" content="Premium fitness coaching with a modern red glassmorphism aesthetic. Join Pawan for fat loss and muscle gain programs.">
+    
+    <!-- Google Fonts: Outfit (Modern Minimal Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM: RED GLASS --- */
+        :root {
+            --bg-body: #050505;
+            --color-red: #EF4444;
+            --color-red-glow: #7F1D1D;
+            --color-white: #ffffff;
+            --color-text-muted: #a3a3a3;
+            
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shine: rgba(255, 255, 255, 0.05);
+            --backdrop-blur: 16px;
+            
+            --font-main: 'Outfit', sans-serif;
+            
+            --radius-lg: 24px;
+            --radius-pill: 100px;
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px; /* Fix for sticky nav covering headers */
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--color-white);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- ANIMATED BACKGROUND BLOBS --- */
+        .ambient-light {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden;
+        }
+        .orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(80px); opacity: 0.6;
+            animation: float 20s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+        }
+        .orb-1 { width: 600px; height: 600px; background: var(--color-red-glow); top: -200px; left: -100px; }
+        .orb-2 { width: 500px; height: 500px; background: #500000; bottom: -100px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: var(--color-red); top: 40%; left: 30%; opacity: 0.2; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, 50px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* --- SCROLL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+        p { font-weight: 300; color: var(--color-text-muted); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { display: block; max-width: 100%; border-radius: var(--radius-lg); }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .text-red { color: var(--color-red); }
+        .py-section { padding: 6rem 0; }
+        .grid-responsive { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        
+        /* --- GLASS COMPONENTS --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--backdrop-blur));
+            -webkit-backdrop-filter: blur(var(--backdrop-blur));
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 2.5rem;
+            font-size: 1rem; font-weight: 500;
+            border-radius: var(--radius-pill);
+            cursor: pointer; border: none;
+            transition: all 0.3s ease;
+            position: relative; overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--color-red);
+            color: white;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+        }
+        .btn-primary:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1100px; z-index: 1000;
+            padding: 0.8rem 1.5rem; border-radius: var(--radius-pill);
+            display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; }
+        .logo span { color: var(--color-red); }
+
+        .nav-links { display: flex; gap: 2rem; background: rgba(0,0,0,0.2); padding: 0.5rem 1.5rem; border-radius: var(--radius-pill); border: 1px solid var(--glass-border); }
+        .nav-link { font-size: 0.9rem; font-weight: 400; opacity: 0.7; position: relative; }
+        .nav-link:hover, .nav-link.active { opacity: 1; color: var(--color-red); }
+        
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2px;
+            background: var(--color-red); transition: 0.3s; transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed; inset: 0; background: rgba(5,5,5,0.98); backdrop-filter: blur(30px);
+            z-index: 2000; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
+            transform: translateY(-100%); transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .mobile-menu.active { transform: translateY(0); }
+        .mobile-link { font-size: 2rem; font-weight: 200; transition: 0.3s; }
+        .mobile-link:hover { color: var(--color-red); letter-spacing: 2px; }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; padding-top: 100px; position: relative;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        
+        .hero-title { font-size: 4.5rem; margin-bottom: 1.5rem; }
+        .hero-title span { color: var(--color-red); text-shadow: 0 0 40px rgba(239, 68, 68, 0.4); }
+        .hero-desc { font-size: 1.1rem; max-width: 500px; margin-bottom: 2rem; }
+        
+        .hero-img-wrapper {
+            position: relative; height: 600px; border-radius: var(--radius-lg); overflow: hidden;
+            animation: float-slight 6s ease-in-out infinite;
+        }
+        @keyframes float-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-img { 
+            width: 100%; height: 100%; object-fit: cover;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            transition: transform 0.5s;
+        }
+        .hero-img-wrapper:hover .hero-img { transform: scale(1.05); }
+
+        .stat-badge {
+            position: absolute; bottom: 30px; left: 30px;
+            padding: 1rem 1.5rem; border-radius: 16px;
+            display: flex; align-items: center; gap: 1rem;
+            animation: float 4s ease-in-out infinite;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        /* --- SECTIONS --- */
+        .section-header { margin-bottom: 3rem; }
+        .section-title { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .section-sub { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: var(--color-red); }
+
+        /* --- CARDS & SHIMMER EFFECT --- */
+        .glass-card {
+            border-radius: var(--radius-lg); padding: 2rem; transition: 0.4s;
+            position: relative; overflow: hidden;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 40px rgba(239, 68, 68, 0.1);
+        }
+        /* Shimmer */
+        .glass-card::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+            transform: skewX(-25deg); transition: 0.5s;
+        }
+        .glass-card:hover::after { left: 100%; transition: 0.5s; }
+
+        .card-icon { color: var(--color-red); margin-bottom: 1.5rem; transition: 0.3s; }
+        .glass-card:hover .card-icon { transform: scale(1.2); text-shadow: 0 0 10px var(--color-red); }
+
+        .card-title { font-size: 1.25rem; margin-bottom: 0.5rem; font-weight: 500; }
+
+        /* --- PROGRAMS --- */
+        .prog-card {
+            display: flex; flex-direction: column; height: 100%; position: relative; overflow: hidden;
+        }
+        .prog-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--color-red);
+            opacity: 0; transition: 0.3s;
+        }
+        .prog-card:hover::before { opacity: 1; }
+        
+        .check-list li {
+            display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; color: #ccc; font-weight: 300;
+        }
+
+        /* --- RESULTS --- */
+        .testimonial-text { font-style: italic; font-weight: 300; color: #ddd; margin-bottom: 1rem; font-size: 1rem; line-height: 1.6; }
+        .client-info h4 { font-weight: 600; color: var(--color-red); margin: 0; line-height: 1.2; font-size: 1.1rem; }
+        .client-info span { font-size: 0.85rem; color: #888; }
+        .client-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .client-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--glass-border); }
+
+        /* --- INSTAGRAM --- */
+        .insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .insta-item { aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; cursor: pointer; position: relative; }
+        .insta-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.8; }
+        .insta-item:hover img { transform: scale(1.05); opacity: 1; }
+
+        /* --- CONTACT --- */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        
+        .form-input {
+            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border);
+            padding: 1rem 1.2rem; border-radius: 12px; color: white; margin-bottom: 1rem;
+            outline: none; transition: 0.3s; font-family: var(--font-main);
+        }
+        .form-input:focus { border-color: var(--color-red); background: rgba(0,0,0,0.5); box-shadow: 0 0 10px rgba(239, 68, 68, 0.2); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--glass-border); padding: 3rem 0; text-align: center; margin-top: 5rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { top: 10px; width: 95%; }
+            .nav-links, .desktop-cta { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-title { font-size: 3rem; }
+            .hero-img-wrapper { height: 400px; order: -1; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .insta-grid { grid-template-columns: repeat(2, 1fr); }
+            .orb { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND LIGHTS -->
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar glass-panel">
+        <a href="#" class="logo">FITNESS<span class="text-red">HUB</span></a>
+        
+        <div class="nav-links">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#programs" class="nav-link">Programs</a>
+            <a href="#results" class="nav-link">Results</a>
+            <a href="#instagram" class="nav-link">Instagram</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="desktop-cta">
+            <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Join Now</a>
+        </div>
+
+        <button class="mobile-toggle" id="menuBtn">
+            <i data-lucide="menu" width="24"></i>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button id="closeMenu" style="position: absolute; top: 30px; right: 30px; background:none; border:none; color:white;"><i data-lucide="x" width="30"></i></button>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">Philosophy</a>
+        <a href="#programs" class="mobile-link">Programs</a>
+        <a href="#results" class="mobile-link">Results</a>
+        <a href="#contact" class="mobile-link text-red">Start Now</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <div style="display:inline-block; padding: 0.3rem 0.8rem; border: 1px solid var(--color-red); color: var(--color-red); border-radius: 50px; font-size: 0.8rem; margin-bottom: 1.5rem;">INDORE'S #1 ONLINE COACH</div>
+                <h1 class="hero-title">Sculpt Your <br> <span>Dream Physique.</span></h1>
+                <p class="hero-desc">Experience premium online coaching with Pawan. Personalized fat loss and muscle gain plans designed for the modern lifestyle.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: inherit;">
+                    <a href="#contact" class="btn btn-primary">Start Transformation</a>
+                    <a href="#programs" class="btn btn-glass">View Plans</a>
+                </div>
+            </div>
+
+            <div class="hero-img-wrapper glass-panel reveal">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=2070&auto=format&fit=crop" alt="Pawan Fitness" class="hero-img">
+                <div class="stat-badge glass-panel">
+                    <div style="color: var(--color-red); font-weight: 700; font-size: 1.5rem;">72.8K</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8; line-height: 1.2;">Instagram<br>Followers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div style="border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); background: rgba(0,0,0,0.2);">
+        <div class="container" style="display: flex; justify-content: space-around; padding: 2rem 0; flex-wrap: wrap; gap: 2rem;">
+            <div class="text-center reveal">
+                <div style="font-size: 2rem; font-weight: 700;">500+</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted);">Success Stories</div>
+            </div>
+            <div class="text-center reveal">
+                <div style="font-size: 2rem; font-weight: 700;">100%</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted);">Customized</div>
+            </div>
+            <div class="text-center reveal">
+                <div style="font-size: 2rem; font-weight: 700;">24/7</div>
+                <div style="font-size: 0.8rem; color: var(--color-text-muted);">Support</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-sub">Why Pawan?</span>
+                <h2 class="section-title">Redefining Fitness</h2>
+            </div>
+            
+            <div class="grid-responsive">
+                <div class="glass-card glass-panel reveal">
+                    <i data-lucide="zap" class="card-icon" width="32"></i>
+                    <h3 class="card-title">High Efficiency</h3>
+                    <p>Science-backed workouts that maximize results in minimum time. Perfect for busy schedules.</p>
+                </div>
+                <div class="glass-card glass-panel reveal">
+                    <i data-lucide="flame" class="card-icon" width="32"></i>
+                    <h3 class="card-title">Fat Loss Specialist</h3>
+                    <p>Proven protocols to shred fat while preserving lean muscle mass. Look athletic, not just thin.</p>
+                </div>
+                <div class="glass-card glass-panel reveal">
+                    <i data-lucide="utensils" class="card-icon" width="32"></i>
+                    <h3 class="card-title">Indian Diet</h3>
+                    <p>Nutrition plans tailored to the Indian kitchen. Enjoy your favorite home-cooked meals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section id="programs" class="py-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-sub">Membership</span>
+                <h2 class="section-title">Select Your Plan</h2>
+            </div>
+
+            <div class="grid-responsive">
+                <!-- Card 1 -->
+                <div class="glass-card glass-panel prog-card reveal">
+                    <div style="margin-bottom: 1rem; color: var(--color-red); font-weight: 700; font-size: 0.8rem;">BEST SELLER</div>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Fat Loss</h3>
+                    <p style="margin-bottom: 2rem;">The ultimate shredding program.</p>
+                    <ul class="check-list">
+                        <li><i data-lucide="check" class="text-red" width="16"></i> Customized HIIT Plan</li>
+                        <li><i data-lucide="check" class="text-red" width="16"></i> Calorie Deficit Diet</li>
+                        <li><i data-lucide="check" class="text-red" width="16"></i> Weekly Check-ins</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="margin-top: auto; justify-content: center;">Get Started</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card glass-panel prog-card reveal">
+                    <div style="margin-bottom: 1rem; color: transparent; font-weight: 700; font-size: 0.8rem;">-</div>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Muscle Gain</h3>
+                    <p style="margin-bottom: 2rem;">Build size and strength.</p>
+                    <ul class="check-list">
+                        <li><i data-lucide="check" class="text-red" width="16"></i> Hypertrophy Training</li>
+                        <li><i data-lucide="check" class="text-red" width="16"></i> High Protein Diet</li>
+                        <li><i data-lucide="check" class="text-red" width="16"></i> Form Analysis</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-glass" style="margin-top: auto; justify-content: center;">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS (NEW SECTION) -->
+    <section id="results" class="py-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-sub">Transformations</span>
+                <h2 class="section-title">Real Results</h2>
+            </div>
+
+            <div class="grid-responsive">
+                <!-- Testimonial 1 -->
+                <div class="glass-card glass-panel reveal">
+                    <div class="client-header">
+                        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?q=80&w=200&auto=format&fit=crop" alt="Rahul" class="client-img">
+                        <div class="client-info">
+                            <h4>Rahul Sharma</h4>
+                            <span>Lost 12kg in 3 Months</span>
+                        </div>
+                    </div>
+                    <div style="color: #FFD700; margin-bottom: 1rem;">
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                    </div>
+                    <p class="testimonial-text">"Pawan's program completely changed my physique. The diet was easy to follow and the workouts were intense but manageable."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-card glass-panel reveal">
+                    <div class="client-header">
+                        <img src="https://images.unsplash.com/photo-1605296867304-6f2934b7a3cd?q=80&w=200&auto=format&fit=crop" alt="Amit" class="client-img">
+                        <div class="client-info">
+                            <h4>Amit Verma</h4>
+                            <span>Muscle Gain Program</span>
+                        </div>
+                    </div>
+                    <div style="color: #FFD700; margin-bottom: 1rem;">
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                        <i data-lucide="star" fill="currentColor" width="16"></i>
+                    </div>
+                    <p class="testimonial-text">"I gained significant muscle mass while staying lean. The best online coaching experience I've ever had. Highly recommended!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section id="instagram" class="py-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;" class="reveal">
+                <div>
+                    <h2 class="section-title">@fitness_hub_pawan</h2>
+                    <p>Join the community on Instagram.</p>
+                </div>
+                <a href="https://instagram.com/fitness_hub_pawan" target="_blank" class="btn btn-glass" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Follow</a>
+            </div>
+
+            <div class="insta-grid reveal">
+                <div class="insta-item glass-panel"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=400"></div>
+                <div class="insta-item glass-panel"><img src="https://images.unsplash.com/photo-1517836357463-c25dfe21529b?q=80&w=400"></div>
+                <div class="insta-item glass-panel"><img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?q=80&w=400"></div>
+                <div class="insta-item glass-panel"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=400"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-section">
+        <div class="container">
+            <div class="glass-card glass-panel reveal">
+                <div class="contact-grid">
+                    <div>
+                        <h2 class="section-title">Ready to Commit?</h2>
+                        <p style="margin-bottom: 2rem;">Fill out the form below or contact me directly via WhatsApp.</p>
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i data-lucide="phone" class="text-red" width="20"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; opacity: 0.7;">Call / WhatsApp</div>
+                                <div style="font-weight: 500;">+91 8120331254</div>
+                            </div>
+                        </div>
+                         <div style="display: flex; gap: 1rem; align-items: center;">
+                            <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i data-lucide="map-pin" class="text-red" width="20"></i></div>
+                            <div>
+                                <div style="font-size: 0.8rem; opacity: 0.7;">Location</div>
+                                <div style="font-weight: 500;">Indore, India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="leadForm">
+                        <input type="text" class="form-input" placeholder="Name" required>
+                        <input type="tel" class="form-input" placeholder="Phone Number" required>
+                        <select class="form-input" style="color: #ccc;">
+                            <option>Goal: Weight Loss</option>
+                            <option>Goal: Muscle Gain</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">FITNESS<span class="text-red">HUB</span></div>
+            <p style="font-size: 0.9rem; opacity: 0.5;">© 2024 Fitness Hub Pawan. Designed Minimal.</p>
+        </div>
+    </footer>
+    
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/918120331254" target="_blank" style="position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 100; box-shadow: 0 0 20px rgba(0,255,0,0.3); transition: 0.3s;">
+        <i data-lucide="message-circle"></i>
+    </a>
+
+    <!-- SCRIPT -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
+        closeMenu.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        links.forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('active')));
+
+        // Navbar Scroll Effect
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // Scroll Spy (Active Link)
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Form
+        document.getElementById('leadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Sending...";
+            setTimeout(() => {
+                alert("Message Sent! We will contact you soon.");
+                btn.innerText = "Sent";
+                btn.style.background = "#22c55e";
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = ""; 
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
